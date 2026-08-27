@@ -49,13 +49,12 @@ function App() {
   return (
     <div className="site-shell" data-theme={theme}>
       <header className="navbar">
-        <a className="brand" href="#top" aria-label="Moji">
+        <a className="brand" href="#top" aria-label="ویرایشگر متن">
           <svg className="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
             <rect width="48" height="48" rx="15" fill="currentColor" />
             <path d="M12 33V15h5.6l6.4 9.8 6.4-9.8H36v18h-5v-10l-5.1 7.6h-3.8L17 23v10h-5Z" fill="white" />
             <circle cx="37" cy="12" r="4" fill="#E7B959" />
           </svg>
-          <span className="brand-copy"><p>ویرایشگر متن</p></span>
         </a>
         <div className="header-actions">
           <a className="privacy-link" href="/privacy.html">حریم خصوصی</a>

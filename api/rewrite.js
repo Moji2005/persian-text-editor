@@ -46,8 +46,8 @@ export default async function handler(request, response) {
         headers: {
           Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
           'Content-Type': 'application/json',
-          'HTTP-Referer': request.headers.origin || 'https://moji.vercel.app',
-          'X-Title': 'moji',
+          'HTTP-Referer': request.headers.origin || 'https://example.com',
+          'X-Title': 'Persian Text Editor',
         },
         body: JSON.stringify({
           model,
