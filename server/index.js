@@ -3,6 +3,8 @@ import express from 'express'
 import helmet from 'helmet'
 import { rateLimit } from 'express-rate-limit'
 import { z } from 'zod'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const app = express()
 const port = Number(process.env.PORT) || 3001
@@ -80,4 +82,9 @@ app.post('/api/rewrite', async (request, response) => {
   }
 })
 
-app.listen(port, '127.0.0.1', () => console.log(`Virastar API: http://127.0.0.1:${port}`))
+const serverDirectory = path.dirname(fileURLToPath(import.meta.url))
+const distDirectory = path.resolve(serverDirectory, '../dist')
+app.use(express.static(distDirectory))
+app.get(/^(?!\/api).*/, (_request, response) => response.sendFile(path.join(distDirectory, 'index.html')))
+
+app.listen(port, () => console.log(`Text editor: http://localhost:${port}`))
