@@ -21,6 +21,7 @@ function App() {
 
   useEffect(() => {
     localStorage.setItem('moji-theme', theme)
+    document.documentElement.dataset.theme = theme
   }, [theme])
 
   async function rewrite() {
